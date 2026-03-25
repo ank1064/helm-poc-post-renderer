@@ -1,0 +1,78 @@
+replicaCount: 1
+
+image:
+  repository: nginx
+  pullPolicy: IfNotPresent
+  tag: "latest"
+
+containerPort: 80
+
+imagePullSecrets: []
+nameOverride: ""
+fullnameOverride: ""
+
+serviceAccount:
+  create: true
+  annotations: {}
+  name: ""
+
+podAnnotations: {}
+podLabels: {}
+deploymentLabels: {}
+
+podSecurityContext: {}
+securityContext: {}
+
+service:
+  type: ClusterIP
+  port: 80
+  labels: {}
+  annotations: {}
+
+ingress:
+  enabled: false
+  className: ""
+  annotations: {}
+  hosts:
+    - host: harness-poc.local
+      paths:
+        - path: /
+          pathType: Prefix
+  tls: []
+
+configMap:
+  create: true
+  data:
+    APP_ENV: "production"
+    LOG_LEVEL: "info"
+
+env: []
+envFrom: []
+
+healthCheck:
+  enabled: true
+  livenessPath: /
+  readinessPath: /
+  initialDelaySeconds: 10
+  periodSeconds: 15
+
+resources:
+  limits:
+    cpu: 200m
+    memory: 256Mi
+  requests:
+    cpu: 100m
+    memory: 128Mi
+
+autoscaling:
+  enabled: false
+  minReplicas: 1
+  maxReplicas: 5
+  targetCPUUtilizationPercentage: 80
+
+volumes: []
+volumeMounts: []
+
+nodeSelector: {}
+tolerations: []
+affinity: {}
